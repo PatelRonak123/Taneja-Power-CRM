@@ -35,6 +35,9 @@ export const isSalesOfficeUser = (user?: JwtPayload): boolean => {
   if (roleStr === APP_CONSTANTS.ROLES.ADMIN || roleStr === APP_CONSTANTS.ROLES.MANAGER) {
     return false;
   }
+  if (user.workType === APP_CONSTANTS.WORK_TYPES.FIELD) {
+    return false;
+  }
   if (roleStr === 'SALES_OFFICE' || roleStr === 'SALES') {
     return true;
   }

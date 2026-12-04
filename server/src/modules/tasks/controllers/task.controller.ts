@@ -92,8 +92,12 @@ export class TaskController {
         throw AppError.forbidden('You do not have permission to access this task');
       }
 
-      // Sales Office & Service Office: can only view tasks they created
-      if (isOfficeTaskManager(req.user) && result.createdBy !== req.user?.userId) {
+      // Sales Office & Service Office: can view tasks they created or tasks assigned to them
+      if (
+        isOfficeTaskManager(req.user) &&
+        result.createdBy !== req.user?.userId &&
+        result.assignedTo !== req.user?.userId
+      ) {
         throw AppError.forbidden('You do not have permission to access this task');
       }
 

@@ -1255,9 +1255,9 @@ export const ProcurementPage: React.FC = () => {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-100 overflow-hidden my-8"
+            className="bg-white rounded-2xl max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-100 overflow-hidden my-auto"
           >
-            <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+            <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50 shrink-0">
               <div>
                 <h3 className="font-bold text-slate-900 text-lg">Create Purchase Order</h3>
                 <p className="text-xs text-slate-500">Initial status will be DRAFT. Stock is never affected by PO creation.</p>
@@ -1266,7 +1266,7 @@ export const ProcurementPage: React.FC = () => {
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <form onSubmit={handleSavePo} className="p-6 flex flex-col gap-5">
+            <form onSubmit={handleSavePo} className="p-6 flex flex-col gap-5 overflow-y-auto">
               {poForm.notes && poForm.notes.includes('Sales Order') && (
                 <div className="flex items-start gap-3 p-3.5 bg-amber-50 border border-amber-200 rounded-xl">
                   <AlertTriangle className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
@@ -1401,15 +1401,15 @@ export const ProcurementPage: React.FC = () => {
                   </div>
                 ) : null}
 
-                <div className="border border-slate-200 rounded-xl overflow-hidden">
+                <div className="border border-slate-200 rounded-xl overflow-x-auto">
                   <table className="w-full text-left text-sm">
                     <thead className="bg-slate-50 text-slate-700 font-semibold text-xs border-b border-slate-200">
                       <tr>
-                        <th className="py-2.5 px-3 min-w-[320px]">Product &amp; Search ({selectedSupplier ? `${selectedSupplier.name}'s Catalog` : 'Supplier Catalog'})</th>
-                        <th className="py-2.5 px-3 w-20">Qty</th>
-                        <th className="py-2.5 px-3 w-28">Unit Cost (₹)</th>
-                        <th className="py-2.5 px-3 w-20">Tax (%)</th>
-                        <th className="py-2.5 px-3 w-28 text-right">Line Total (₹)</th>
+                        <th className="py-2.5 px-3 min-w-[280px]">Product &amp; Search ({selectedSupplier ? `${selectedSupplier.name}'s Catalog` : 'Supplier Catalog'})</th>
+                        <th className="py-2.5 px-3 w-20 whitespace-nowrap">Qty</th>
+                        <th className="py-2.5 px-3 w-32 whitespace-nowrap">Unit Cost (₹)</th>
+                        <th className="py-2.5 px-3 w-24 whitespace-nowrap">Tax (%)</th>
+                        <th className="py-2.5 px-3 w-32 text-right whitespace-nowrap">Line Total (₹)</th>
                         <th className="py-2.5 px-3 w-10"></th>
                       </tr>
                     </thead>
@@ -1431,7 +1431,7 @@ export const ProcurementPage: React.FC = () => {
 
                         return (
                           <tr key={idx} className="hover:bg-slate-50/50">
-                            <td className="py-2.5 px-3 min-w-[320px] align-top">
+                            <td className="py-2.5 px-3 min-w-[280px] align-top">
                               <div className="flex flex-col gap-1.5">
                                 {/* Search input alongside dropdown */}
                                 <div className="relative">
@@ -1620,7 +1620,7 @@ export const ProcurementPage: React.FC = () => {
                                 className="w-full py-1.5 px-2 text-xs border border-slate-200 rounded-lg text-center font-mono"
                               />
                             </td>
-                            <td className="py-2.5 px-3 text-right font-medium text-slate-800 align-top pt-3 font-mono">
+                            <td className="py-2.5 px-3 text-right font-medium text-slate-800 align-top pt-3 font-mono whitespace-nowrap">
                               ₹{total.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                             </td>
                             <td className="py-2.5 px-3 text-center align-top pt-3">
